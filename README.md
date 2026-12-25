@@ -6,7 +6,7 @@ React/Vite responsive showcase with nine spices, category filters, search, produ
 
 **Live Supabase connection is pending.** The intended project is `mxejkiwhbylskzcqzxyy`, but no remote schema, Auth or hosted-data changes have been performed from this workspace. The admin's sample mode is temporary and does not save to the live database.
 
-An admin workspace is implemented at `/#/admin`. It includes a clearly labelled in-memory preview, product/availability/publish editors, English/Hindi/Punjabi content fields, shop/contact settings, reel-scene editing and an activity view. Supabase Auth wiring, public catalog reads, optimistic writes, SQL validation, RLS and audit migrations are included.
+An admin workspace is implemented at `/#/admin`. It includes a clearly labelled in-memory preview, product/availability/publish editors, English/Hindi/Punjabi content fields, shop/contact settings, reel-scene editing and an activity view. Supabase Auth wiring, public catalog reads, optimistic writes, SQL validation, RLS and audit migrations are included. An Arena AI spice-guide chat supports customer questions and product recommendations; its Edge Function and rate-limit migration are included, but still require private API-key configuration and deployment.
 
 Read `BACKEND-SETUP.md` for activation steps, owner provisioning, database schema, tests and limitations. Apply migrations only to an explicitly approved project. Copy the blank `.env.example` to `.env.local`; use public connection values only, never a service-role or secret key. The standalone HTML intentionally stays offline.
 

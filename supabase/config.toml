@@ -1,0 +1,2 @@
+[functions.arena-assistant]
+verify_jwt = false

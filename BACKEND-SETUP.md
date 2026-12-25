@@ -31,6 +31,7 @@ In that approved project's SQL editor, run these files in order:
 
 1. `supabase/migrations/202612140001_offline_shop.sql`
 2. `supabase/migrations/202612140002_seed_shop.sql`
+3. `supabase/migrations/202612250001_arena_assistant_rate_limit.sql`
 
 The first migration intentionally fails on existing `masala_*` object-name collisions rather than replacing objects. Review collisions before proceeding. The seed migration uses `ON CONFLICT DO NOTHING` so re-running it will not overwrite edited records.
 
@@ -70,6 +71,19 @@ Use a publishable key or legacy `anon` key only. These are intentionally public 
 Restart development after changing environment variables. For deployment, set the same public variables in the hosting provider's build environment and run `npm run build` again. The build generates a CSP that permits connections to the single configured Supabase project origin, rather than `*.supabase.co`.
 
 The source ZIP excludes `.env.local` and other environment files, but includes the blank `.env.example` template. Authentication secrets are not needed for the frontend, migration, or built-in Node static server.
+
+## Arena AI spice guide
+
+The public site includes a translated chat for customer support and product recommendations. It calls `api.arena.ai` only from the Supabase Edge Function; the Arena API key is never sent to the browser or stored in this repository. The model defaults to `arena-auto`.
+
+After applying all three migrations and configuring the public Supabase frontend values:
+
+1. In Supabase Dashboard > Edge Functions > Secrets, set `ARENA_API_KEY` to the key from Arena AI. Optionally set `ARENA_MODEL` to `arena-auto`.
+2. Set `ARENA_ALLOWED_ORIGINS` to the exact website origins, comma-separated, for example `https://your-domain.example,http://localhost:5173`. Do not include URL paths or a trailing slash.
+3. Link the Supabase CLI to the approved project and deploy with `supabase functions deploy arena-assistant`. The included `supabase/config.toml` deliberately disables JWT verification for this public customer chat; the function validates the website origin, request size and message shape, and applies a database-backed limit of 12 requests per IP per 10 minutes.
+4. Use the public site's configured Supabase project URL and publishable key in the frontend build. Test the chat in all three languages and confirm a request reaches Arena AI.
+
+The rate-limit table stores a keyed HMAC of the request IP, not the raw IP address, and is not readable by anonymous or authenticated users. The function fails closed if rate limiting is unavailable. CORS is not a substitute for rate limiting; keep usage/spending limits enabled in Arena AI. Never paste the Arena API key into chat, source files, `VITE_*` variables or GitHub.
 
 ## 5. Live verification still required
 

@@ -1,0 +1,31 @@
+import {PGlite} from '@electric-sql/pglite';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const db=new PGlite();const passed=[];
+const admin='11111111-1111-4111-8111-111111111111',visitor='22222222-2222-4222-8222-222222222222';
+await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid;$$;grant usage on schema auth to anon,authenticated;grant execute on function auth.uid() to anon,authenticated;insert into auth.users values('${admin}'),('${visitor}');`);
+for(const file of ['202612140001_offline_shop.sql','202612140002_seed_shop.sql'])await db.exec(fs.readFileSync('supabase/migrations/'+file,'utf8'));
+passed.push('Both exact migration files execute in local PostgreSQL (PGlite)');
+await db.query('insert into public.masala_admins(user_id) values($1)',[admin]);
+async function as(role,id,sql,params=[]){return db.transaction(async tx=>{await tx.exec('set local role '+role);await tx.query("select set_config('request.jwt.claim.sub',$1,true)",[id||'']);return tx.query(sql,params)})}
+async function denied(name,role,id,sql,params=[]){let blocked=false;try{await as(role,id,sql,params)}catch{blocked=true}assert.equal(blocked,true,name);passed.push(name)}
+assert.equal((await as('anon',null,'select * from public.masala_products')).rows.length,9);assert.equal((await as('anon',null,'select * from public.masala_reels')).rows.length,3);passed.push('Anonymous users can read the nine published products and three reels');
+await denied('Anonymous product edits are denied','anon',null,"update public.masala_products set available=false where id='haldi'");
+assert.equal((await as('authenticated',visitor,"update public.masala_products set available=false where id='haldi' returning id")).rows.length,0);passed.push('Signed-in non-admin updates affect zero rows');
+await denied('Users cannot grant themselves admin membership','authenticated',visitor,'insert into public.masala_admins(user_id) values($1)',[visitor]);
+await denied('Anonymous users cannot read the admin list','anon',null,'select user_id from public.masala_admins');
+assert.equal((await as('authenticated',visitor,'select user_id from public.masala_admins')).rows.length,0);assert.equal((await as('authenticated',admin,'select user_id from public.masala_admins')).rows.length,1);passed.push('Membership read policy exposes only the caller’s own membership');
+await as('authenticated',admin,"update public.masala_products set published=false,available=false where id='haldi' returning id");
+assert.equal((await as('anon',null,'select * from public.masala_products')).rows.length,8);assert.equal((await as('authenticated',visitor,'select * from public.masala_products')).rows.length,8);assert.equal((await as('authenticated',admin,'select * from public.masala_products')).rows.length,9);passed.push('Draft product is hidden from public and non-admin reads; admin can still edit it');
+const version=(await as('authenticated',admin,"select version from public.masala_products where id='haldi'")).rows[0].version;assert.equal(version,2);assert.equal((await as('authenticated',admin,"update public.masala_products set available=true where id='haldi' and version=1 returning id")).rows.length,0);passed.push('Update trigger increments version; stale optimistic updates do not overwrite');
+await denied('Database rejects empty English product name','authenticated',admin,"update public.masala_products set name='{\"en\":\"\"}' where id='haldi'");
+await denied('Database rejects missing English product name','authenticated',admin,"update public.masala_products set name='{\"hi\":\"हल्दी\"}' where id='haldi'");
+await denied('Database rejects arbitrary external image references','authenticated',admin,"update public.masala_products set image='https://example.com/tracker.jpg' where id='haldi'");
+await denied('Database rejects unsafe map schemes','authenticated',admin,"update public.masala_shop set maps_url='javascript:alert(1)' where id='main'");
+await denied('Database rejects malformed reel scenes','authenticated',admin,"update public.masala_reels set frames='[]' where id='red'");
+await denied('Anonymous audit history access is denied','anon',null,'select * from public.masala_audit_log');
+assert.equal((await as('authenticated',visitor,'select * from public.masala_audit_log')).rows.length,0);const log=(await as('authenticated',admin,"select * from public.masala_audit_log where operation='UPDATE' and record_id='haldi'")).rows;assert.equal(log.length,1);assert.equal(log[0].actor_id,admin);passed.push('Audit trigger records admin changes and actor; non-admin cannot read the history');
+await denied('Admin cannot rewrite audit history','authenticated',admin,"delete from public.masala_audit_log");
+await denied('Admin cannot permanently delete products through the public API','authenticated',admin,"delete from public.masala_products where id='haldi'");
+await db.exec(fs.readFileSync('supabase/migrations/202612140002_seed_shop.sql','utf8'));assert.equal((await as('authenticated',admin,"select published from public.masala_products where id='haldi'")).rows[0].published,false);passed.push('Re-running seed preserves existing edited data');
+await db.close();fs.writeFileSync('checks/database-results.json',JSON.stringify({scope:'Local PostgreSQL/PGlite only. No Supabase project has been modified or live-tested.',passed},null,2)+'\n');console.log(passed.join('\n'));

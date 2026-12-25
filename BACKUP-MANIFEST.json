@@ -1,0 +1,292 @@
+{
+  "format": "Manoj & Masala source backup",
+  "remote_status": "Not pushed to GitHub; owner authentication/upload required.",
+  "environment_template": "Generated blank; no original environment files read.",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 126,
+      "sha256": "4d63df8ea56a8dcd7beac159bf44e9abfd5175c92d7eb4db3d150b4e4c796fbe"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 163,
+      "sha256": "3a9d7c0371ae693263ae2301307c725fc231c24f53ce5ef6345cd75ef3547bf6"
+    },
+    {
+      "path": "Admin.jsx",
+      "bytes": 17855,
+      "sha256": "68745e0265a12eac32a2b42d0889a902ff76b74f311aacff35e9c841394989a4"
+    },
+    {
+      "path": "BACKEND-SETUP.md",
+      "bytes": 8096,
+      "sha256": "f8eb6929ecb765e53e9d4eb35ea3f524e76b8d8a4943da6a83c7208914236967"
+    },
+    {
+      "path": "GITHUB-UPLOAD.md",
+      "bytes": 3398,
+      "sha256": "aea9de2d940f7ce22af3a36ff3b3cc6ecefeb64bad7b04ba6016cbd3d60521ea"
+    },
+    {
+      "path": "PROJECT-HANDOVER.md",
+      "bytes": 3841,
+      "sha256": "0a8c5de722d7ac3da5657cae343c5a9d675a62482d5e1011ea78f23e33a4b546"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5647,
+      "sha256": "4078b0b0b14f9ca8ee619c2076e08cb412e8357f1578573c41a63e1fde08cdfa"
+    },
+    {
+      "path": "SECURITY-REVIEW.md",
+      "bytes": 6074,
+      "sha256": "0a56379c808fcbc18b81bb91a334cdbbb18785014a9a3180438976fe8c17087b"
+    },
+    {
+      "path": "admin.css",
+      "bytes": 16774,
+      "sha256": "18c0a6c61c31bf17cc054ad3b1927bd4d8daeb1496dee1efee5782414621d64d"
+    },
+    {
+      "path": "backend/ShopContext.jsx",
+      "bytes": 1635,
+      "sha256": "b39ddb9d71e7c6b6a79da2c81ec2e2ca5922742e284f7e012772c6caf1988e62"
+    },
+    {
+      "path": "backend/default-data.json",
+      "bytes": 29805,
+      "sha256": "f07a4abc5818cba6465092ad52c73f6fd44ef13c4d0d07b9dbff4a5f21def7ab"
+    },
+    {
+      "path": "backend/public-config.js",
+      "bytes": 713,
+      "sha256": "b157cc26da4fc15b6f64049070d10f500d7ff946af1b3b95bb887cfc7746c2d4"
+    },
+    {
+      "path": "backend/supabase.js",
+      "bytes": 3244,
+      "sha256": "c7fe1f7e6f56b603a00ada444c0fef5718d869ea9a0022cc585a7d9edba20137"
+    },
+    {
+      "path": "backend/validation.js",
+      "bytes": 2690,
+      "sha256": "3def4549826f18d284a754d94e7a6e66b9b300c72e5aac72fc14076c0fe238c0"
+    },
+    {
+      "path": "checks/admin.mjs",
+      "bytes": 4435,
+      "sha256": "bbd6eb74926176a40e35799bbfd49fd4e416d3bb871fd515cec6714c6d7038fc"
+    },
+    {
+      "path": "checks/database.mjs",
+      "bytes": 5570,
+      "sha256": "af81f71cceeed1ac3974969f272b9954b35b74e4a56e32e86fd9a117946a5059"
+    },
+    {
+      "path": "checks/languages.mjs",
+      "bytes": 3021,
+      "sha256": "473e3bdfc8d22d5de21abba6c64c792fb763d3b0fcc9272324f527b5e41a0116"
+    },
+    {
+      "path": "checks/security.mjs",
+      "bytes": 3686,
+      "sha256": "249304e3451fd7e972af71bca803aa79fe0ab93eae772c707d495d3a7047115f"
+    },
+    {
+      "path": "checks/test.mjs",
+      "bytes": 3339,
+      "sha256": "0910ed7010abd7a0f00934afaa0e810776136920cd63de1b0a30d294f7e2d412"
+    },
+    {
+      "path": "checks/validation.mjs",
+      "bytes": 1614,
+      "sha256": "07e0a6985a4d692c9f21d631209b4ac0fddc46fb131cdbadbd32a4cc5273c757"
+    },
+    {
+      "path": "deployment/infinityfree/README.md",
+      "bytes": 1874,
+      "sha256": "6ea811b4f83246162157f8de15e602250c47048c0bde5ab06e2707897f304414"
+    },
+    {
+      "path": "deployment/infinityfree/homepage.htaccess.example",
+      "bytes": 36,
+      "sha256": "85c92ff4384a2eb0b0fb2f59f2d8eac750959cb92c99aa71bb1e51feabedc21f"
+    },
+    {
+      "path": "design.css",
+      "bytes": 22915,
+      "sha256": "abf8c7dbd7235c19fba61663af0e000828d7f38db4b1973063baa5489a3c90a4"
+    },
+    {
+      "path": "i18n.jsx",
+      "bytes": 1789,
+      "sha256": "c3d53cb13212e29d3e7201631e7b8ac8286574efefc2b7e57aa617fea5c08d2f"
+    },
+    {
+      "path": "index.html",
+      "bytes": 1015,
+      "sha256": "c52338a82df0a10686e36968553b1fb2ee66eed925ff5bbf86a15bc4fd8644d2"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 72469,
+      "sha256": "11a91c80569d68e3fd27555710514aee41ecc31e82c0995396f3704eec1fda5b"
+    },
+    {
+      "path": "package.json",
+      "bytes": 872,
+      "sha256": "9756b91e2488bd0ef6aa9c6494e5494cd95d5719eea7eb0f059e9c1df97f20d0"
+    },
+    {
+      "path": "public/_headers",
+      "bytes": 592,
+      "sha256": "7fd24f19a928bd08e833dc5c59c726b92250f2f8663c0ae45ae98920a690594c"
+    },
+    {
+      "path": "public/images/black-pepper.jpg",
+      "bytes": 168590,
+      "sha256": "2a8686450c3c8d4613b5cf892cebc6b0857b6b63a45cdf49fb6182a5a602b17e"
+    },
+    {
+      "path": "public/images/chili.jpg",
+      "bytes": 178200,
+      "sha256": "4311dac79895f84427d34f69485d608e60ff0c4c386c9bf8acd94e74582dd15f"
+    },
+    {
+      "path": "public/images/garam.jpg",
+      "bytes": 198745,
+      "sha256": "a975e61d3c4b22de003cc09ce45ca39378aa6d4433a2365426cc21844d748ce4"
+    },
+    {
+      "path": "public/images/hero-spices.jpg",
+      "bytes": 277963,
+      "sha256": "8c8616d5a7071280bc5f632ea7ffe9642c8ae62fbad3300278056d30501a43a7"
+    },
+    {
+      "path": "public/images/jeera.jpg",
+      "bytes": 190066,
+      "sha256": "ad96466cb5d52d26a4efc93238e34167c7a56afa4e827f0bd37866ea299a682f"
+    },
+    {
+      "path": "public/images/mixed-masala.jpg",
+      "bytes": 194854,
+      "sha256": "e2fd5ed538b191e36a16816492f1382826845c2f09d0f4a4bd65c77bc95430a9"
+    },
+    {
+      "path": "public/images/pepper-powder.jpg",
+      "bytes": 202740,
+      "sha256": "1c897c1a6ad7c12d1eda0bee05b9744cf4ac37c62a066252882cd5c0ea7327d3"
+    },
+    {
+      "path": "public/images/saunf.jpg",
+      "bytes": 191229,
+      "sha256": "c52c225d50b965288e93b8bcf8fa7f2818a5e615a32f48cd1f7864f4a66f6df3"
+    },
+    {
+      "path": "public/images/turmeric.jpg",
+      "bytes": 220022,
+      "sha256": "0f73af326f72d864516faa0e09e27c03f87c2f38700a5652d41d0de7a1c4ff9b"
+    },
+    {
+      "path": "public/images/whole.jpg",
+      "bytes": 174888,
+      "sha256": "2939a527f4d4e9d18dbb62c6bf5120246b2bb4ad9ba2521062c86d7810560a8f"
+    },
+    {
+      "path": "publishing-helper/Publish-Mac.command",
+      "bytes": 237,
+      "sha256": "f34989de819a2d408f5e08a856ceed2c613440c4ceb90f434d4c97fa807b8ebc"
+    },
+    {
+      "path": "publishing-helper/Publish-Windows.cmd",
+      "bytes": 183,
+      "sha256": "e568608ec3ecca6b82b4b0a25785330669e0ed3bc09b5ac18ea5d0c609622dcb"
+    },
+    {
+      "path": "publishing-helper/START-HERE.txt",
+      "bytes": 2917,
+      "sha256": "ff224238aff001eaf319f64ab2eb7a4afe3e08d49fe8a3490624ef08916ccc72"
+    },
+    {
+      "path": "publishing-helper/publish.mjs",
+      "bytes": 5575,
+      "sha256": "50423ac3ccb379a53ff1c361712b819cec1cd2b76cabbfef33f589bbfdfe4b61"
+    },
+    {
+      "path": "scripts/deployment-headers.mjs",
+      "bytes": 533,
+      "sha256": "041a50803e6d99053eee296358f884b8b7893707a572342018ff5bc2354dd185"
+    },
+    {
+      "path": "scripts/generate-seed.mjs",
+      "bytes": 1093,
+      "sha256": "a7a625b1a5f4e1f4b039f9e22154884f2b865c6c2be539877680ecf0b846229e"
+    },
+    {
+      "path": "scripts/package-cloudflare.py",
+      "bytes": 2781,
+      "sha256": "a9a7247d7dc35e163ab3f8e286896f0c2b331a354c4c52ed0ebcc063c3ae06a4"
+    },
+    {
+      "path": "scripts/package-github.py",
+      "bytes": 3311,
+      "sha256": "013497922935caa0399a8327c5b20ac9d2d9d661816f46cf4585a0645925af3c"
+    },
+    {
+      "path": "scripts/package-site.py",
+      "bytes": 2262,
+      "sha256": "475542874ae3d77a14c75dba80ae85a1de9636389527a23061d748d3c42ebf2c"
+    },
+    {
+      "path": "scripts/security-headers.mjs",
+      "bytes": 1109,
+      "sha256": "46acab0d07e1e06b9ecb69acce867d9fbdf1f3e1c9fdcd85a5be804740eff9f4"
+    },
+    {
+      "path": "scripts/serve-production.mjs",
+      "bytes": 2562,
+      "sha256": "a380dfa91385ea2a6b7cf82aa6141705c60548452941a0ce8bbd53111c2c80e1"
+    },
+    {
+      "path": "src.jsx",
+      "bytes": 20515,
+      "sha256": "5293b5e3d4334a5d735f7e4fd8a28068412391a9e3d2bedee2542c70659dacba"
+    },
+    {
+      "path": "style.css",
+      "bytes": 61759,
+      "sha256": "207a7a6788a98601c5c7bedd1e2f6ac6cd82beafb76cefdac4d16634ff583b7f"
+    },
+    {
+      "path": "supabase/bootstrap-admin.sql",
+      "bytes": 965,
+      "sha256": "8178f791365de98e263432e04304433ea31f0e825b27c94fee6f7950db2a0952"
+    },
+    {
+      "path": "supabase/migrations/202612140001_offline_shop.sql",
+      "bytes": 9605,
+      "sha256": "b0d0df5ff94368df4c1905a6897512b2869ce20f418172c1f61d937d4afb4820"
+    },
+    {
+      "path": "supabase/migrations/202612140002_seed_shop.sql",
+      "bytes": 25538,
+      "sha256": "340c0913d4d88c1f4ea496d320150e3550ca6335718cc20320dc008b8b8b14ee"
+    },
+    {
+      "path": "translations.json",
+      "bytes": 46671,
+      "sha256": "ea736545c1235edfaef2c8dbdc201ba7b1b1ca82c9b04dffe187f4c918de98a7"
+    },
+    {
+      "path": "vercel.json",
+      "bytes": 1147,
+      "sha256": "54c63f42e116df52a205443ae3492ab208d63301a014b1f82479f11b26c0eb60"
+    },
+    {
+      "path": "vite.config.js",
+      "bytes": 1048,
+      "sha256": "befd5c36563e2c3863078a460d4ea45773d36bd1e93027c7813b7d3aece4344f"
+    }
+  ]
+}

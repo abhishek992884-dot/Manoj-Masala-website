@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {parseRecord} from '../backend/validation.js';
+import {isPublicKey,isProjectUrl} from '../backend/public-config.js';
+const data=JSON.parse(fs.readFileSync('backend/default-data.json'));
+for(const p of data.products)parseRecord('products',p);for(const r of data.reels)parseRecord('reels',r);parseRecord('settings',data.settings);
+const invalid=[['products',{...data.products[0],id:'../secrets'}],['products',{...data.products[0],name:{en:'',hi:'हल्दी'}}],['products',{...data.products[0],sort_order:NaN}],['products',{...data.products[0],image:'https://example.com/tracker.jpg'}],['reels',{...data.reels[0],frames:[]}],['settings',{...data.settings,phone_e164:'123'}],['settings',{...data.settings,maps_url:'javascript:alert(1)'}],['settings',{...data.settings,maps_url:'https://maps.app.goo.gl.evil.example/path'}]];
+for(const [kind,record] of invalid)assert.throws(()=>parseRecord(kind,record));
+assert.equal(isPublicKey('sb_secret_do_not_bundle'),false);
+const jwt=role=>'e30.'+Buffer.from(JSON.stringify({role})).toString('base64url')+'.test';
+assert.equal(isPublicKey(jwt('service_role')),false);assert.equal(isPublicKey(jwt('anon')),true);
+assert.equal(isProjectUrl('http://example.supabase.co'),false);assert.equal(isProjectUrl('https://example.supabase.co.evil.example'),false);assert.equal(isProjectUrl('https://example.supabase.co'),true);
+console.log('Seed content validation, malformed records, unsafe image/maps URLs, invalid phone numbers, secret/service-role rejection and HTTPS project-origin validation passed.');

@@ -1,0 +1,20 @@
+import {chromium,expect} from '@playwright/test';
+import {writeFileSync} from 'node:fs';
+const base=process.env.SECURITY_TEST_URL||'http://localhost:4173';
+const checks=[];
+const response=await fetch(base);const html=await response.text();
+for(const name of ['content-security-policy','x-content-type-options','x-frame-options','referrer-policy','permissions-policy','cross-origin-opener-policy']){if(!response.headers.get(name))throw Error('Missing '+name);checks.push('Header present: '+name)}
+if(response.headers.get('content-security-policy').includes("script-src 'self' 'unsafe-inline'"))throw Error('Unsafe inline scripts permitted');
+for(const route of ['/.env','/.env.production','/.git/config','/src.jsx','/package.json','/vite.config.js','/scripts/serve-production.mjs','/checks/test.mjs','/assets/not-real.js','/%2e%2e/src.jsx','/images/%2e%2e/package.json']){const r=await fetch(base+route);if(r.status!==404)throw Error('Unexpected exposure '+route+': '+r.status)}checks.push('Source, dotfile, secret path and traversal requests blocked');
+const post=await fetch(base,{method:'POST'});if(post.status!==405)throw Error('POST permitted');checks.push('Write HTTP methods rejected');
+const asset=html.match(/src="(\/assets\/[^"]+\.js)"/)[1];const ar=await fetch(base+asset);if(ar.status!==200||!(ar.headers.get('content-type')||'').includes('javascript'))throw Error('Production JS inaccessible');checks.push('Production assets load with correct MIME');
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(base);await expect(page.getByRole('link',{name:'Manoj and Masala home'})).toBeVisible();
+if(/mitti/i.test(await page.locator('body').innerText()))throw Error('Old brand found');
+await expect(page.locator('.product-card')).toHaveCount(9);
+const map=page.getByRole('link',{name:'Open in Google Maps',exact:true});await expect(map).toHaveAttribute('href','https://maps.app.goo.gl/Hf6DfnRUfwZev1pU8?g_st=aw');await expect(map).toHaveAttribute('rel','noopener noreferrer');await expect(page.getByRole('link',{name:'+91 95013 78124',exact:true})).toHaveAttribute('href','tel:+919501378124');checks.push('Brand, map, telephone link and all nine products verified');
+await page.getByRole('button',{name:'Search spices',exact:true}).click();await page.getByRole('textbox',{name:'Search the spice collection'}).fill('<img src=x onerror="window.__xss=1">');await expect(page.getByText('No matches yet. Try “turmeric” or “masala”.',{exact:true})).toBeVisible();if(await page.evaluate(()=>window.__xss))throw Error('Search XSS');await page.keyboard.press('Escape');checks.push('Search treats an HTML event-handler payload as text');
+await page.evaluate(()=>{const s=document.createElement('script');s.textContent='window.__unexpectedScriptRan=true';document.head.appendChild(s)});await page.waitForTimeout(100);if(await page.evaluate(()=>window.__unexpectedScriptRan))throw Error('CSP allowed untrusted inline script');checks.push('CSP blocks injected inline script');
+for(const width of [1440,768,390,320]){await page.setViewportSize({width,height:900});if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('Overflow at '+width)}checks.push('No horizontal overflow at 1440, 768, 390 or 320 pixels');
+if(errors.length)throw Error(errors.join('\n'));await browser.close();
+writeFileSync('checks/security-results.json',JSON.stringify({testedAt:new Date().toISOString(),scope:'Local production build only; no external service was security-tested',passed:checks},null,2)+'\n');console.log(checks.join('\n'));

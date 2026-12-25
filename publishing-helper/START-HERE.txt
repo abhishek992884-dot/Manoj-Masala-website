@@ -1,0 +1,58 @@
+MANOJ & MASALA — PUBLISH WITHOUT AN API TOKEN
+
+STATUS: This package is prepared, NOT deployed. No website name is reserved.
+
+Do this on your computer, not on a phone:
+
+1. Extract the ENTIRE ZIP to a folder.
+2. Install current Node.js LTS from https://nodejs.org/ if you do not have it.
+   The Cloudflare CLI needs Node 22.19 or newer.
+3. On Windows: double-click Publish-Windows.cmd.
+   On Mac: open Publish-Mac.command. If macOS blocks the downloaded launcher,
+   use a terminal in this extracted folder and run: node publish.mjs
+   On Linux: open a terminal in this folder and run: node publish.mjs
+4. Use the suggested project name or choose your own.
+5. Choose "new" for a new website. Type YES to approve public publishing.
+6. The official Cloudflare sign-in opens in your browser.
+   Sign in there, review the requested permissions, and authorize only if you
+   trust them. Do not enter a password or API token into chat or this helper.
+7. Confirm the account shown in the terminal. If multiple accounts are offered,
+   choose the one you own and intend to use.
+8. Wait for Cloudflare to print the public website link. Send only that link
+   into the chat for checking.
+
+You do NOT need to create an API token for this method.
+No paid upgrade is required by this publishing helper.
+A .com or .in domain registration is NOT included.
+
+WHAT IT UPLOADS
+Only the website/ folder: selected design, nine spices, images, three languages,
+public phone/map links, animated brand stories and security headers.
+
+WHAT IT DOES NOT DO
+It does not connect Supabase, modify the database or activate live admin saving.
+The admin panel remains explicitly labelled sample/connection-pending.
+
+IF THE NAME IS TAKEN
+Choose another project name and run again. Do not update someone else's project.
+If a project was created in YOUR account but upload failed, rerun and select
+"existing" with that same project name instead of creating it again.
+
+ALTERNATIVE WITHOUT INSTALLING NODE
+Open https://dash.cloudflare.com/ in your browser.
+Choose Workers & Pages > Pages > Direct Upload, then upload the separate
+Manoj-Masala-Cloudflare-Upload.zip file supplied in chat.
+Do NOT upload this publishing-helper ZIP itself through the dashboard.
+
+SECURITY
+The publisher uses official Wrangler version 4.176.0 from npm. Internet access
+is needed to download/run it. It does not read .env files or ask for API tokens.
+Wrangler manages its own OAuth sign-in credentials on your computer.
+The publisher deliberately ignores inherited Cloudflare API-token/key variables
+and uses browser sign-in instead. You can revoke the authorization in your
+Cloudflare account later. Review the downloaded scripts before running them.
+
+An earlier pasted string was not used. If it was a real API token/key, revoke
+or rotate it in your Cloudflare account. An Account ID alone is not a password.
+
+Local check only (no network or upload): node publish.mjs --check

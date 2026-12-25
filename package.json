@@ -1,0 +1,27 @@
+{
+  "name": "manoj-masala",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/deployment-headers.mjs && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "node scripts/serve-production.mjs",
+    "test:unit": "node checks/validation.mjs && node checks/database.mjs",
+    "test:browser": "node checks/test.mjs && node checks/languages.mjs && node checks/admin.mjs",
+    "package:cloudflare": "npm run build && python scripts/package-cloudflare.py"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "vite": "^7.2.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.0"
+  }
+}
